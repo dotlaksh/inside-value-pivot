@@ -196,7 +196,7 @@ export default function ScannerPage() {
 
   // ── Render ─────────────────────────────────────────────────────────────────
   return (
-    <div className="max-w-7xl mx-auto" style={{ display: "flex", height: "100vh", overflow: "hidden", background: "transparent" }}>
+    <div className="max-w-6xl mx-auto" style={{ display: "flex", height: "calc(100vh - 32px)", overflow: "hidden", background: "transparent", margin: "16px auto", borderRadius: 16, border: "1px solid var(--border)", boxShadow: "0 0 40px rgba(0, 0, 0, 0.3)" }}>
 
       {/* ── Desktop sidebar ─────────────────────────────────────────────────── */}
       <div style={{
@@ -558,7 +558,7 @@ export default function ScannerPage() {
         </div>
 
         {/* Content */}
-        <div style={{ flex: 1, overflowY: "auto" }}>
+        <div style={{ flex: 1, overflowY: "auto", padding: 16 }}>
 
           {/* Loading index */}
           {idxLoading && (
@@ -604,7 +604,7 @@ export default function ScannerPage() {
 
           {/* Results table */}
           {results.length > 0 && (
-            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 560, background: "rgba(20, 20, 30, 0.3)", backdropFilter: "blur(10px)", borderRadius: 12, overflow: "hidden", border: "1px solid var(--border)", margin: "16px 24px" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", background: "rgba(20, 20, 30, 0.3)", backdropFilter: "blur(10px)", borderRadius: 12, overflow: "hidden", border: "1px solid var(--border)", margin: 0 }}>
               <thead>
                 <tr>
                   {cols.map(c => (
@@ -750,6 +750,9 @@ export default function ScannerPage() {
         }
         @media (max-width: 1023px) {
           .mobile-menu { display: flex !important; }
+        }
+        @media (max-width: 768px) {
+          .max-w-6xl { margin: 0 !important; border-radius: 0 !important; border: none !important; height: 100vh !important; }
         }
       `}</style>
     </div>
